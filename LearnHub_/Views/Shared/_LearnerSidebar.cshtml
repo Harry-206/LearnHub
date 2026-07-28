@@ -1,0 +1,50 @@
+﻿<aside class="dashboard-sidebar">
+    <div class="sidebar-title">
+        <img src="/images/learnhub-logo.png" alt="LearnHub Logo" class="sidebar-logo-img" />
+        <h2>LearnHub</h2>
+        <p>Learner Area</p>
+    </div>
+
+    <ul class="sidebar-menu">
+        <li>
+            <a href="/Learner/Dashboard"
+               class="@(ViewData["ActivePage"]?.ToString() == "Dashboard" ? "sidebar-active" : "")">
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="/Learner/Lessons"
+               class="@(ViewData["ActivePage"]?.ToString() == "Lessons" ? "sidebar-active" : "")">
+                Lessons
+            </a>
+        </li>
+
+        <li>
+            <a href="/Learner/Quiz"
+               class="@(ViewData["ActivePage"]?.ToString() == "Quiz" ? "sidebar-active" : "")">
+                Quizzes
+            </a>
+        </li>
+
+        <li>
+            <a href="/Learner/Progress"
+               class="@(ViewData["ActivePage"]?.ToString() == "Progress" ? "sidebar-active" : "")">
+                Progress
+            </a>
+        </li>
+
+        <li>
+            <a href="/Learner/Profile"
+               class="@(ViewData["ActivePage"]?.ToString() == "Profile" ? "sidebar-active" : "")">
+                Profile
+            </a>
+        </li>
+
+        <li>
+            <a href="/Account/Logout">
+                Logout
+            </a>
+        </li>
+    </ul>
+</aside>

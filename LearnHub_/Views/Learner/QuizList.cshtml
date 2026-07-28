@@ -1,0 +1,36 @@
+@model QuizListViewModel
+@{
+    ViewData["Title"] = "Quizzes";
+    ViewData["ActivePage"] = "Quiz";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<section class="dashboard-wrapper">
+    @await Html.PartialAsync("_LearnerSidebar")
+
+    <main class="dashboard-main">
+        <section class="dashboard-header">
+            <div>
+                <h1>Quizzes</h1>
+                <p>Choose a quiz from English or Mathematics.</p>
+            </div>
+            <a href="/Learner/Lessons" class="dashboard-btn">Back to Lessons</a>
+        </section>
+
+        <section class="quiz-card">
+            <div class="quiz-selection-section">
+                <div class="quiz-selection-grid">
+                    @foreach (var quiz in Model.Quizzes)
+                    {
+                        <a href="/Learner/Quiz/@quiz.QuizID" class="quiz-select-card @(quiz.Lesson?.Subject?.SubjectName == "Mathematics" ? "math-card" : "")">
+                            <span>@quiz.Lesson?.Subject?.SubjectName</span>
+                            <h3>@quiz.QuizTitle</h3>
+                            <p>@quiz.Lesson?.Title</p>
+                            <p>@quiz.Questions.Count questions</p>
+                        </a>
+                    }
+                </div>
+            </div>
+        </section>
+    </main>
+</section>

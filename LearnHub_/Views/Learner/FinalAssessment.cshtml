@@ -1,0 +1,58 @@
+@{
+    ViewData["Title"] = "Final Assessment";
+    ViewData["ActivePage"] = "Quiz";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<section class="dashboard-wrapper">
+    @await Html.PartialAsync("_LearnerSidebar")
+
+    <main class="dashboard-main">
+        <section class="dashboard-header">
+            <div>
+                <h1>Final Summative Assessment</h1>
+                <p>
+                    Complete the final assessment after studying the English and Mathematics modules.
+                    This assessment checks overall understanding across the main chapters.
+                </p>
+            </div>
+        </section>
+
+        <section class="quiz-card">
+            <div class="quiz-info">
+                <h2>Assessment Overview</h2>
+                <p>
+                    The final summative assessment is designed to evaluate the learner’s overall
+                    progress after completing the chapter-based lessons and quizzes.
+                </p>
+            </div>
+
+            <div class="question-box">
+                <h3>Assessment Coverage</h3>
+
+                <ul class="assessment-list">
+                    <li>English grammar and vocabulary</li>
+                    <li>Reading and comprehension skills</li>
+                    <li>Sentence structure, tenses, and punctuation</li>
+                    <li>Paragraph writing and critical reading</li>
+                    <li>Mathematics number operations and algebra</li>
+                    <li>Geometry, measurement, percentages, and data handling</li>
+                </ul>
+            </div>
+
+            <div class="question-box">
+                <h3>Assessment Purpose</h3>
+                <p>
+                    This final assessment helps learners review what they have studied and measure
+                    their readiness after completing the learning modules. In the database-connected
+                    version, the final score will be saved in the learner’s progress record.
+                </p>
+            </div>
+
+            <div class="lesson-actions">
+                <a href="/Learner/Lessons" class="small-btn">Back to Lessons</a>
+                <a href="/Learner/Quiz" class="dashboard-btn">Go to Quizzes</a>
+            </div>
+        </section>
+    </main>
+</section>

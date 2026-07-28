@@ -1,0 +1,21 @@
+@model SubjectsPageViewModel
+@{
+    ViewData["Title"] = "Subjects";
+}
+
+<section class="page-header">
+    <h1>Available Subjects</h1>
+    <p>LearnHub provides database-backed learning modules for high school students.</p>
+</section>
+
+<section class="subjects-page-section">
+    @foreach (var subject in Model.Subjects)
+    {
+        <div class="subject-detail-card">
+            <h2>@subject.SubjectName</h2>
+            <p>@subject.Description</p>
+            <p>@subject.LessonCount lessons and @subject.QuizCount quizzes are currently available.</p>
+            <a href="/Account/Login" class="btn-primary-custom">Login to Start Learning</a>
+        </div>
+    }
+</section>

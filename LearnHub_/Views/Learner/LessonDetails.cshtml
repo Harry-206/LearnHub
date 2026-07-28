@@ -1,0 +1,35 @@
+@model Lesson
+@{
+    ViewData["Title"] = "Lesson Details";
+    ViewData["ActivePage"] = "Lessons";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<section class="dashboard-wrapper">
+    @await Html.PartialAsync("_LearnerSidebar")
+
+    <main class="dashboard-main">
+        <section class="lesson-detail-header">
+            <h1>Chapter @Model.ChapterNumber: @Model.Title</h1>
+            <p>@Model.Subject?.SubjectName lesson</p>
+        </section>
+
+        <section class="lesson-content-card">
+            <h2>@Model.Title</h2>
+            <p>@Model.ContentText</p>
+
+            @if (!string.IsNullOrWhiteSpace(Model.MediaURL))
+            {
+                <p><a href="@Model.MediaURL" target="_blank" rel="noopener">Open lesson media</a></p>
+            }
+
+            <div class="lesson-actions">
+                <a href="/Learner/Lessons" class="small-btn">Back to Lessons</a>
+                @foreach (var quiz in Model.Quizzes)
+                {
+                    <a href="/Learner/Quiz/@quiz.QuizID" class="small-btn">Start Quiz</a>
+                }
+            </div>
+        </section>
+    </main>
+</section>

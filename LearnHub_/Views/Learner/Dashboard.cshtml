@@ -1,0 +1,73 @@
+@model LearnerDashboardViewModel
+@{
+    ViewData["Title"] = "Learner Dashboard";
+    ViewData["ActivePage"] = "Dashboard";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<section class="dashboard-wrapper">
+    @await Html.PartialAsync("_LearnerSidebar")
+
+    <main class="dashboard-main">
+        <section class="dashboard-header">
+            <div>
+                <h1>Welcome back, @Model.LearnerName!</h1>
+                <p>Continue your English and Mathematics learning journey.</p>
+            </div>
+            <a href="/Learner/Lessons" class="dashboard-btn">Continue Learning</a>
+        </section>
+
+        <section class="summary-grid">
+            <div class="summary-card"><h3>@Model.CompletedLessons</h3><p>Lessons Completed</p></div>
+            <div class="summary-card"><h3>@Model.QuizAttempts</h3><p>Quizzes Attempted</p></div>
+            <div class="summary-card"><h3>@Model.AverageScore%</h3><p>Average Score</p></div>
+            <div class="summary-card"><h3>@Model.SubjectsAvailable</h3><p>Subjects Available</p></div>
+            <div class="summary-card"><h3>@Model.TotalLessons</h3><p>Total Lessons</p></div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Continue Learning</h2>
+            <div class="learning-grid">
+                @foreach (var item in Model.SubjectProgress)
+                {
+                    <div class="learning-card">
+                        <h3>@item.SubjectName</h3>
+                        <p>Completed @item.CompletedQuizzes out of @item.TotalQuizzes quizzes.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width:@item.CompletionPercentage%;"></div>
+                        </div>
+                        <span>@item.CompletionPercentage% completed</span>
+                        <a href="/Learner/Lessons" class="small-btn">View Lessons</a>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Recent Quiz Results</h2>
+            <div class="table-card">
+                <table>
+                    <thead>
+                        <tr><th>Subject</th><th>Quiz</th><th>Score</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.RecentQuizAttempts.Count == 0)
+                        {
+                            <tr><td colspan="4">No quiz attempts yet.</td></tr>
+                        }
+                        @foreach (var attempt in Model.RecentQuizAttempts)
+                        {
+                            var percentage = attempt.TotalQuestions == 0 ? 0 : (int)Math.Round((double)attempt.Score / attempt.TotalQuestions * 100);
+                            <tr>
+                                <td>@attempt.SubjectName</td>
+                                <td><a href="/Learner/QuizResult?attemptId=@attempt.AttemptID">@attempt.QuizTitle</a></td>
+                                <td>@attempt.Score/@attempt.TotalQuestions</td>
+                                <td><span class="@(percentage >= 50 ? "status-pass" : "status-review")">@(percentage >= 50 ? "Passed" : "Review")</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</section>

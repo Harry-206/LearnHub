@@ -1,0 +1,57 @@
+@model VerifyEmailViewModel
+@{
+    ViewData["Title"] = "Verify Email";
+}
+
+<section class="page-header">
+    <h1>Verify Your Email</h1>
+    <p>Enter the 6-digit code sent to your email address.</p>
+</section>
+
+<section class="form-section">
+    <div class="form-card">
+        <h2>Email Verification</h2>
+
+        @if (TempData["VerifyMessage"] is string verifyMessage)
+        {
+            <p class="status-review">@verifyMessage</p>
+        }
+
+        @if (TempData["SuccessMessage"] is string successMessage)
+        {
+            <p class="status-pass">@successMessage</p>
+        }
+
+        @if (TempData["DemoVerificationCode"] is string demoCode)
+        {
+            <p class="status-review">Demo code: @demoCode</p>
+        }
+
+        <form method="post" asp-action="VerifyEmail">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="quiz-error-message"></div>
+
+            <div class="form-group-custom">
+                <label asp-for="Email">Email Address</label>
+                <input asp-for="Email" readonly class="readonly-field" />
+                <span asp-validation-for="Email" class="quiz-error-message"></span>
+            </div>
+
+            <div class="form-group-custom">
+                <label asp-for="Code">Verification Code</label>
+                <input asp-for="Code" maxlength="6" placeholder="Enter 6-digit code" autocomplete="one-time-code" />
+                <span asp-validation-for="Code" class="quiz-error-message"></span>
+            </div>
+
+            <button type="submit" class="form-btn">Verify Email</button>
+        </form>
+
+        <form method="post" asp-action="ResendVerificationCode">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="email" value="@Model.Email" />
+            <button type="submit" class="outline-btn email-resend-btn">Resend Code</button>
+        </form>
+
+        <p class="form-link">Already verified? <a href="/Account/Login">Back to login</a></p>
+    </div>
+</section>

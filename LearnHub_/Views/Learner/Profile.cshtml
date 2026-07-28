@@ -1,0 +1,79 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Profile";
+    ViewData["ActivePage"] = "Profile";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<section class="dashboard-wrapper">
+    @await Html.PartialAsync("_LearnerSidebar")
+
+    <main class="dashboard-main">
+        <section class="dashboard-header">
+            <div>
+                <h1>My Profile</h1>
+                <p>View and update learner account information.</p>
+            </div>
+        </section>
+
+        <section class="profile-card">
+            @if (TempData["ProfileMessage"] is string message)
+            {
+                <p class="status-pass">@message</p>
+            }
+
+            <form method="post" asp-action="Profile">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="quiz-error-message"></div>
+
+                <div class="form-group-custom">
+                    <label asp-for="FullName">Full Name</label>
+                    <div class="profile-edit-field">
+                        <input asp-for="FullName" required />
+                    </div>
+                    <span asp-validation-for="FullName" class="quiz-error-message"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label asp-for="Email">Email Address</label>
+                    <input asp-for="Email" class="readonly-field" readonly aria-readonly="true" />
+                    <span asp-validation-for="Email" class="quiz-error-message"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label asp-for="PhoneNumber">Phone Number</label>
+                    <div class="profile-edit-field">
+                        <input asp-for="PhoneNumber" placeholder="Example: +60123456789" />
+                    </div>
+                    <span asp-validation-for="PhoneNumber" class="quiz-error-message"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label asp-for="GradeLevel">Grade Level</label>
+                    <div class="profile-edit-field">
+                        <input asp-for="GradeLevel" />
+                    </div>
+                    <span asp-validation-for="GradeLevel" class="quiz-error-message"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label asp-for="Bio"></label>
+                    <div class="profile-edit-field">
+                        <textarea asp-for="Bio" rows="4"></textarea>
+                    </div>
+                    <span asp-validation-for="Bio" class="quiz-error-message"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label asp-for="Password">New Password</label>
+                    <div class="profile-edit-field">
+                        <input asp-for="Password" placeholder="Enter new password" />
+                    </div>
+                    <span asp-validation-for="Password" class="quiz-error-message"></span>
+                </div>
+
+                <button type="submit" class="form-btn">Update Profile</button>
+            </form>
+        </section>
+    </main>
+</section>

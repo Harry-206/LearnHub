@@ -1,0 +1,50 @@
+@model HomeIndexViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero-section">
+    <div class="hero-content">
+        <div class="hero-badge">Self-paced learning for high school students</div>
+        <h1>Learn Smarter with LearnHub</h1>
+        <p>
+            LearnHub helps students improve English and Mathematics through structured chapters,
+            interactive quizzes, instant feedback, and progress tracking.
+        </p>
+        <div class="hero-buttons">
+            <a class="btn-primary-custom" href="/Home/Subjects">Explore Subjects</a>
+            <a class="btn-secondary-custom" href="/Account/Register">Get Started</a>
+        </div>
+    </div>
+
+    <div class="mascot-card floaty">
+        <img src="/images/learnhub-logo.png" alt="LearnHub Logo" class="home-logo-preview" />
+        <h3>Welcome to LearnHub</h3>
+        <p>@Model.SubjectCount subjects, @Model.LessonCount lessons, and @Model.QuizCount quizzes are available.</p>
+    </div>
+</section>
+
+<section class="features-section">
+    <h2>Our Learning Features</h2>
+    <p class="section-intro">Simple, organized, and engaging features for independent learning.</p>
+
+    <div class="features-container">
+        <div class="feature-card"><h3>Structured Lessons</h3><p>@Model.LessonCount database-backed chapters across available subjects.</p></div>
+        <div class="feature-card"><h3>Interactive Quizzes</h3><p>@Model.QuizCount topic-based quizzes after selected chapters.</p></div>
+        <div class="feature-card"><h3>Progress Tracking</h3><p>Quiz attempts and subject completion are saved after login.</p></div>
+    </div>
+</section>
+
+<section class="subjects-preview">
+    <h2>Subjects Available</h2>
+    <div class="subjects-container">
+        @foreach (var subject in Model.Subjects)
+        {
+            <div class="subject-card">
+                <h3>@subject.SubjectName</h3>
+                <p>@subject.Description</p>
+                <p>@subject.LessonCount lessons and @subject.QuizCount quizzes.</p>
+            </div>
+        }
+    </div>
+</section>

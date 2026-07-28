@@ -1,0 +1,50 @@
+@model QuizTakeViewModel
+@{
+    ViewData["Title"] = "Quiz";
+    ViewData["ActivePage"] = "Quiz";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<section class="dashboard-wrapper">
+    @await Html.PartialAsync("_LearnerSidebar")
+
+    <main class="dashboard-main">
+        <section class="dashboard-header">
+            <div>
+                <h1>@Model.Quiz.QuizTitle</h1>
+                <p>@Model.Quiz.Lesson?.Subject?.SubjectName - @Model.Quiz.Lesson?.Title</p>
+            </div>
+            <a href="/Learner/Lessons" class="dashboard-btn">Back to Lessons</a>
+        </section>
+
+        <section class="quiz-card">
+            <div class="quiz-info">
+                <h2>Answer all questions</h2>
+                <p>Your score is calculated on the server after submission.</p>
+            </div>
+
+            <form method="post" asp-action="SubmitQuiz">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="quizId" value="@Model.Quiz.QuizID" />
+                <div asp-validation-summary="ModelOnly" class="quiz-error-message"></div>
+
+                @foreach (var question in Model.Quiz.Questions)
+                {
+                    <div class="question-box">
+                        <h3>@question.QuestionText</h3>
+                        <div class="answer-options">
+                            <label><input type="radio" name="Answers[@question.QuestionID]" value="A" /> @question.OptionA</label>
+                            <label><input type="radio" name="Answers[@question.QuestionID]" value="B" /> @question.OptionB</label>
+                            <label><input type="radio" name="Answers[@question.QuestionID]" value="C" /> @question.OptionC</label>
+                            <label><input type="radio" name="Answers[@question.QuestionID]" value="D" /> @question.OptionD</label>
+                        </div>
+                    </div>
+                }
+
+                <div class="quiz-actions">
+                    <button type="submit" class="dashboard-btn quiz-submit-btn">Submit Quiz</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</section>

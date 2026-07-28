@@ -1,0 +1,45 @@
+@model QuizResultViewModel
+@{
+    ViewData["Title"] = "Quiz Result";
+    ViewData["ActivePage"] = "Quiz";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<section class="dashboard-wrapper">
+    @await Html.PartialAsync("_LearnerSidebar")
+
+    <main class="dashboard-main">
+        <section class="celebration-result-card">
+            <h2 class="celebration-title">Quiz Completed</h2>
+            <p class="celebration-message">@Model.QuizTitle</p>
+
+            <h1 class="result-main-title">@Model.Status</h1>
+            <p class="result-sub-text">Taken on @Model.DateTaken.ToString("dd MMM yyyy, h:mm tt")</p>
+
+            <div class="score-circle">
+                <span>@Model.Score/@Model.TotalQuestions</span>
+            </div>
+
+            <h3 class="result-feedback-title">@Model.Percentage%</h3>
+            <p class="result-feedback-text">
+                @(Model.Percentage >= 50
+                    ? "Good work. Your result has been saved and your progress has been updated."
+                    : "Review the lesson and try again. Your result has been saved for progress tracking.")
+            </p>
+
+            <div class="feedback-box">
+                <h4>Feedback</h4>
+                <ul>
+                    <li>Score: @Model.Score out of @Model.TotalQuestions.</li>
+                    <li>Percentage: @Model.Percentage%.</li>
+                    <li>Status: @Model.Status.</li>
+                </ul>
+            </div>
+
+            <div class="result-btn-group">
+                <a href="/Learner/Lessons" class="dashboard-btn">Back to Lessons</a>
+                <a href="/Learner/Progress" class="dashboard-btn">View Progress</a>
+            </div>
+        </section>
+    </main>
+</section>

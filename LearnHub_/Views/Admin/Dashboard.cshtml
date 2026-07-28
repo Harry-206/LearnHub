@@ -1,0 +1,23 @@
+@model AdminDashboardViewModel
+@{ ViewData["Title"] = "Admin Dashboard"; Layout = "~/Views/Shared/_DashboardLayout.cshtml"; }
+<section class="dashboard-wrapper">
+<aside class="dashboard-sidebar admin-sidebar">
+    <div class="sidebar-title"><img src="/images/learnhub-logo.png" alt="LearnHub Logo" class="sidebar-logo-img" /><h2>LearnHub</h2><p>Admin Area</p></div>
+    <ul class="sidebar-menu">
+        <li><a href="/Admin/Dashboard">Dashboard</a></li>
+        <li><a href="/Admin/ManageUsers">Manage Users</a></li>
+        <li><a href="/Admin/ManageLessons">Manage Lessons</a></li>
+        <li><a href="/Admin/ManageQuizzes">Manage Quizzes</a></li>
+        <li><a href="/Admin/ManageQuestions">Manage Questions</a></li>
+        <li><a href="/Account/Logout">Logout</a></li>
+    </ul>
+</aside>
+<main class="dashboard-main">
+    <section class="dashboard-header"><div><h1>Admin Dashboard</h1><p>Manage LearnHub users, lessons, quizzes, and questions.</p></div></section>
+    <section class="summary-grid">
+        <div class="summary-card"><h3>@Model.TotalUsers</h3><p>Users</p></div>
+        <div class="summary-card"><h3>@Model.TotalLessons</h3><p>Lessons</p></div>
+        <div class="summary-card"><h3>@Model.TotalQuizzes</h3><p>Quizzes</p></div>
+        <div class="summary-card"><h3>@Model.TotalQuestions</h3><p>Questions</p></div>
+    </section>
+</main></section>

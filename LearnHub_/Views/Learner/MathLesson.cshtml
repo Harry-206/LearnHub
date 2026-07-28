@@ -1,0 +1,219 @@
+@{
+    ViewData["Title"] = "Mathematics Lesson";
+    ViewData["ActivePage"] = "Lessons";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<section class="dashboard-wrapper">
+    @await Html.PartialAsync("_LearnerSidebar")
+
+    <main class="dashboard-main">
+        <section class="lesson-detail-header">
+            <h1 id="lessonTitle">Mathematics Lesson</h1>
+            <p id="lessonSubtitle">Subject: Mathematics</p>
+        </section>
+
+        <section class="lesson-content-card">
+            <h2>Lesson Overview</h2>
+            <p id="lessonOverview"></p>
+
+            <h2>Key Learning Points</h2>
+            <ul id="lessonPoints"></ul>
+
+            <div id="videoSection" class="lesson-video-section">
+                <h2>Video Lesson</h2>
+                <div class="video-wrapper">
+                    <iframe id="lessonVideo"
+                            src=""
+                            title="Lesson Video"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <h2>Example</h2>
+            <p id="lessonExample"></p>
+
+            <h2>Practice Activity</h2>
+            <p id="lessonPractice"></p>
+
+            <div class="lesson-actions">
+                <a href="/Learner/Lessons" class="small-btn">Back to Lessons</a>
+                <a id="quizLink" href="/Learner/Quiz" class="dashboard-btn">Start Quiz</a>
+            </div>
+        </section>
+    </main>
+</section>
+
+<script>
+    const mathLessons = {
+        algebra: {
+            title: "Mathematics Lesson: Algebraic Expressions and Equations",
+            subtitle: "Subject: Mathematics | Chapter 1",
+            overview: "This lesson introduces algebraic expressions, variables, simplifying like terms, expanding brackets, factorising expressions, and solving simple linear equations.",
+            videoUrl: "https://www.youtube.com/embed/NybHckSEQBI",
+            points: [
+                "A variable represents an unknown value.",
+                "Like terms can be combined when they have the same variable part.",
+                "Expanding brackets means multiplying each term inside the bracket.",
+                "Factorising means writing an expression as a product of factors.",
+                "Solving an equation means finding the value of the variable."
+            ],
+            example: "To solve 3x - 5 = 10, add 5 to both sides to get 3x = 15. Then divide by 3, so x = 5.",
+            practice: "Simplify 4y - y, then solve x + 7 = 15.",
+            quizTopic: "algebra"
+        },
+
+        geometry: {
+            title: "Mathematics Lesson: Geometry and Angle Relationships",
+            subtitle: "Subject: Mathematics | Chapter 2",
+            overview: "This lesson focuses on angles, triangles, parallel lines, area, perimeter, and relationships between geometric figures.",
+            videoUrl: "https://www.youtube.com/embed/dnmJ7alN1Yo",
+            points: [
+                "Angles in a triangle add up to 180°.",
+                "Angles around a point add up to 360°.",
+                "Complementary angles add up to 90°.",
+                "Supplementary angles add up to 180°.",
+                "Perimeter is the distance around a shape."
+            ],
+            example: "If two angles are supplementary and one angle is 120°, the other angle is 60° because 180° - 120° = 60°.",
+            practice: "Find the missing angle in a triangle if the other two angles are 55° and 65°.",
+            quizTopic: "geometry"
+        },
+
+        numbersOperations: {
+            title: "Mathematics Lesson: Number Systems and Operations",
+            subtitle: "Subject: Mathematics | Chapter 3",
+            overview: "This lesson develops understanding of integers, prime and composite numbers, factors, multiples, HCF, LCM, powers, and number operations.",
+            points: [
+                "Prime numbers have exactly two factors.",
+                "Composite numbers have more than two factors.",
+                "HCF is the highest common factor of two or more numbers.",
+                "LCM is the lowest common multiple.",
+                "Integers include positive numbers, negative numbers, and zero."
+            ],
+            example: "The HCF of 12 and 18 is 6 because 6 is the greatest number that divides both 12 and 18.",
+            practice: "Find the LCM of 4 and 6. Then calculate -3 + 8.",
+            quizTopic: "numbersOperations"
+        },
+
+        fractionsDecimals: {
+            title: "Mathematics Lesson: Fractions, Decimals, and Rational Numbers",
+            subtitle: "Subject: Mathematics | Chapter 4",
+            overview: "This lesson teaches learners how to convert, simplify, compare, and calculate with fractions and decimals.",
+            points: [
+                "Fractions represent parts of a whole.",
+                "Decimals are another way to represent fractions.",
+                "A rational number can be written as a fraction.",
+                "Fractions should be simplified to their lowest terms.",
+                "To compare decimals, compare place values carefully."
+            ],
+            example: "The fraction 3/4 is equal to 0.75 because 3 divided by 4 is 0.75.",
+            practice: "Simplify 6/8 and convert 0.2 into a fraction.",
+            quizTopic: "fractionsDecimals"
+        },
+
+        percentages: {
+            title: "Mathematics Lesson: Ratios, Percentages, and Proportions",
+            subtitle: "Subject: Mathematics | Chapter 5",
+            overview: "This lesson explains how ratios, percentages, and proportions are used to compare quantities and solve real-life mathematical problems. Learners practise percentage increase, percentage decrease, discounts, and proportional reasoning.",
+            videoUrl: "https://www.youtube.com/embed/BahJGwmX730",
+            points: [
+                "Percent means out of 100.",
+                "A ratio compares two or more quantities.",
+                "A proportion shows that two ratios are equal.",
+                "Percentages can be converted into fractions and decimals.",
+                "Percentage increase means adding a percentage of the original value.",
+                "Percentage decrease means subtracting a percentage of the original value.",
+                "Discount problems use percentage decrease.",
+                "Proportional reasoning is useful in shopping, recipes, maps, and scale problems."
+            ],
+            example: "To find 20% of 80, calculate 20 ÷ 100 × 80 = 16. If an item costs 100 riyals and has a 20% discount, the discount is 20 riyals, so the sale price is 80 riyals.",
+            practice: "Find 25% of 120. Then simplify the ratio 10:15. Finally, calculate the sale price of an item that costs 200 riyals with a 15% discount.",
+            quizTopic: "percentages"
+        },
+
+        measurement: {
+            title: "Mathematics Lesson: Measurement, Area, and Volume",
+            subtitle: "Subject: Mathematics | Chapter 6",
+            overview: "This lesson focuses on units of measurement, conversions, perimeter, area, circumference, and volume of common shapes.",
+            points: [
+                "Area measures the space inside a 2D shape.",
+                "Volume measures the space inside a 3D object.",
+                "The area of a rectangle is length × width.",
+                "The volume of a cube is side³.",
+                "Unit conversions require multiplying or dividing by the correct conversion factor."
+            ],
+            example: "A rectangle with length 8 cm and width 5 cm has area 8 × 5 = 40 cm².",
+            practice: "Convert 2 metres into centimetres and find the area of a rectangle with length 10 cm and width 6 cm.",
+            quizTopic: "measurement"
+        },
+
+        wordProblems: {
+            title: "Mathematics Lesson: Mathematical Problem Solving",
+            subtitle: "Subject: Mathematics | Chapter 7",
+            overview: "This lesson teaches learners how to interpret word problems, identify useful information, choose operations, and solve real-life mathematical situations.",
+            points: [
+                "Read the problem carefully before calculating.",
+                "Identify what the question is asking.",
+                "Choose the correct operation or formula.",
+                "Include correct units in the answer.",
+                "Check whether the answer is reasonable."
+            ],
+            example: "If a car travels 180 km in 3 hours, its average speed is 180 ÷ 3 = 60 km/h.",
+            practice: "A shirt costs 100 riyals and has a 20% discount. Find the sale price.",
+            quizTopic: "wordProblems"
+        },
+
+        dataHandling: {
+            title: "Mathematics Lesson: Statistics, Probability, and Data Interpretation",
+            subtitle: "Subject: Mathematics | Chapter 8",
+            overview: "This lesson introduces mean, median, mode, range, probability, and interpreting data from graphs and charts.",
+            videoUrl: "https://www.youtube.com/embed/cM9u_hmYIDI",
+            points: [
+                "Mean is the average value.",
+                "Median is the middle value when data is ordered.",
+                "Mode is the most frequent value.",
+                "Range is the difference between the highest and lowest values.",
+                "Probability shows how likely an event is to happen."
+            ],
+            example: "For the numbers 4, 6, and 8, the mean is (4 + 6 + 8) ÷ 3 = 6.",
+            practice: "Find the mean, median, mode, and range of this data set: 3, 5, 5, 7, 10.",
+            quizTopic: "dataHandling"
+        }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const topic = urlParams.get("topic") || "algebra";
+    const selectedLesson = mathLessons[topic] || mathLessons.algebra;
+
+    document.getElementById("lessonTitle").textContent = selectedLesson.title;
+    document.getElementById("lessonSubtitle").textContent = selectedLesson.subtitle;
+    document.getElementById("lessonOverview").textContent = selectedLesson.overview;
+    document.getElementById("lessonExample").textContent = selectedLesson.example;
+    document.getElementById("lessonPractice").textContent = selectedLesson.practice;
+    document.getElementById("quizLink").href = "/Learner/Quiz?topic=" + selectedLesson.quizTopic;
+
+    const pointsList = document.getElementById("lessonPoints");
+    pointsList.innerHTML = "";
+
+    selectedLesson.points.forEach(point => {
+        const li = document.createElement("li");
+        li.textContent = point;
+        pointsList.appendChild(li);
+    });
+
+    const videoSection = document.getElementById("videoSection");
+    const lessonVideo = document.getElementById("lessonVideo");
+
+    if (selectedLesson.videoUrl) {
+        videoSection.style.display = "block";
+        lessonVideo.src = selectedLesson.videoUrl;
+    }
+    else {
+        videoSection.style.display = "none";
+        lessonVideo.src = "";
+    }
+</script>

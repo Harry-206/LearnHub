@@ -1,0 +1,24 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<section class="page-header">
+    <h1>Create Your LearnHub Account</h1>
+    <p>Register as a learner to access lessons, quizzes, results, and progress tracking.</p>
+</section>
+
+<section class="form-section">
+    <div class="form-card">
+        <h2>Register</h2>
+        <form method="post" asp-action="Register">
+            <div asp-validation-summary="ModelOnly" class="quiz-error-message"></div>
+            <div class="form-group-custom"><label asp-for="FullName">Full Name</label><input asp-for="FullName" placeholder="Enter your full name" required /><span asp-validation-for="FullName" class="quiz-error-message"></span></div>
+            <div class="form-group-custom"><label asp-for="Email">Email Address</label><input asp-for="Email" placeholder="Enter your email address" required /><span asp-validation-for="Email" class="quiz-error-message"></span></div>
+            <div class="form-group-custom"><label asp-for="Password"></label><input asp-for="Password" placeholder="Create a password" required /><span asp-validation-for="Password" class="quiz-error-message"></span></div>
+            <div class="form-group-custom"><label asp-for="ConfirmPassword">Confirm Password</label><input asp-for="ConfirmPassword" placeholder="Confirm your password" required /><span asp-validation-for="ConfirmPassword" class="quiz-error-message"></span></div>
+            <button type="submit" class="form-btn">Register</button>
+            <p class="form-link">Already have an account? <a href="/Account/Login">Login here</a></p>
+        </form>
+    </div>
+</section>

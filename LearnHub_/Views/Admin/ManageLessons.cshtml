@@ -1,0 +1,23 @@
+@model ManageLessonsViewModel
+@{ ViewData["Title"] = "Manage Lessons"; Layout = "~/Views/Shared/_DashboardLayout.cshtml"; }
+<section class="dashboard-wrapper">
+<aside class="dashboard-sidebar admin-sidebar">
+    <div class="sidebar-title"><img src="/images/learnhub-logo.png" alt="LearnHub Logo" class="sidebar-logo-img" /><h2>LearnHub</h2><p>Admin Area</p></div>
+    <ul class="sidebar-menu">
+        <li><a href="/Admin/Dashboard">Dashboard</a></li>
+        <li><a href="/Admin/ManageUsers">Manage Users</a></li>
+        <li><a href="/Admin/ManageLessons">Manage Lessons</a></li>
+        <li><a href="/Admin/ManageQuizzes">Manage Quizzes</a></li>
+        <li><a href="/Admin/ManageQuestions">Manage Questions</a></li>
+        <li><a href="/Account/Logout">Logout</a></li>
+    </ul>
+</aside>
+<main class="dashboard-main">
+    <section class="dashboard-header"><div><h1>Manage Lessons</h1><p>Lessons loaded from the database.</p></div></section>
+    <section class="table-card"><table><thead><tr><th>ID</th><th>Subject</th><th>Chapter</th><th>Title</th></tr></thead><tbody>
+        @foreach (var lesson in Model.Lessons)
+        {
+            <tr><td>@lesson.LessonID</td><td>@lesson.Subject?.SubjectName</td><td>@lesson.ChapterNumber</td><td>@lesson.Title</td></tr>
+        }
+    </tbody></table></section>
+</main></section>

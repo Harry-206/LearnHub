@@ -1,0 +1,38 @@
+@model LessonsViewModel
+@{
+    ViewData["Title"] = "Lessons";
+    ViewData["ActivePage"] = "Lessons";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<section class="dashboard-wrapper">
+    @await Html.PartialAsync("_LearnerSidebar")
+
+    <main class="dashboard-main">
+        <section class="dashboard-header">
+            <div>
+                <h1>Lessons</h1>
+                <p>Explore structured English and Mathematics chapters from the LearnHub database.</p>
+            </div>
+        </section>
+
+        @foreach (var subject in Model.Subjects)
+        {
+            <section class="dashboard-section">
+                <h2>@subject.SubjectName Module</h2>
+                <div class="lesson-grid">
+                    @foreach (var lesson in subject.Lessons.OrderBy(l => l.ChapterNumber))
+                    {
+                        <div class="lesson-card">
+                            <h3>Chapter @lesson.ChapterNumber: @lesson.Title</h3>
+                            <p>@lesson.ContentText</p>
+                            <div class="lesson-card-actions">
+                                <a href="/Learner/LessonDetails/@lesson.LessonID" class="small-btn">Open Lesson</a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </section>
+        }
+    </main>
+</section>

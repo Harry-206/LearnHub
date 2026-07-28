@@ -1,0 +1,218 @@
+@{
+    ViewData["Title"] = "English Lesson";
+    ViewData["ActivePage"] = "Lessons";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<section class="dashboard-wrapper">
+    @await Html.PartialAsync("_LearnerSidebar")
+
+    <main class="dashboard-main">
+        <section class="lesson-detail-header">
+            <h1 id="lessonTitle">English Lesson</h1>
+            <p id="lessonSubtitle">Subject: English</p>
+        </section>
+
+        <section class="lesson-content-card">
+            <h2>Lesson Overview</h2>
+            <p id="lessonOverview"></p>
+
+            <h2>Key Learning Points</h2>
+            <ul id="lessonPoints"></ul>
+
+            <div id="videoSection" class="lesson-video-section">
+                <h2>Video Lesson</h2>
+                <div class="video-wrapper">
+                    <iframe id="lessonVideo"
+                            src=""
+                            title="Lesson Video"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <h2>Example</h2>
+            <p id="lessonExample"></p>
+
+            <h2>Practice Activity</h2>
+            <p id="lessonPractice"></p>
+
+            <div class="lesson-actions">
+                <a href="/Learner/Lessons" class="small-btn">Back to Lessons</a>
+                <a id="quizLink" href="/Learner/Quiz" class="dashboard-btn">Start Quiz</a>
+            </div>
+        </section>
+    </main>
+</section>
+
+<script>
+    const englishLessons = {
+        partsOfSpeech: {
+            title: "English Lesson: Advanced Grammar and Sentence Functions",
+            subtitle: "Subject: English | Chapter 1",
+            overview: "This lesson develops understanding of how words, phrases, and clauses function within sentences. Learners study grammar not only by naming parts of speech, but also by identifying how each word or phrase contributes to meaning.",
+            videoUrl: "https://www.youtube.com/embed/vSBATq2KvjQ",
+            points: [
+                "Words can perform different grammatical functions depending on their position in a sentence.",
+                "Subordinating conjunctions introduce dependent clauses.",
+                "Adverbial phrases add information about manner, time, place, or reason.",
+                "Relative clauses provide additional information about nouns.",
+                "Gerunds act as nouns while still being formed from verbs."
+            ],
+            example: "In the sentence “Although the task was difficult, the students completed it confidently,” the word “Although” introduces a dependent clause, while “confidently” modifies the verb “completed.”",
+            practice: "Identify the grammatical function of the underlined words in this sentence: “The students who revised carefully performed exceptionally well.”",
+            quizTopic: "partsOfSpeech"
+        },
+
+        vocabulary: {
+            title: "English Lesson: Academic Vocabulary and Context Clues",
+            subtitle: "Subject: English | Chapter 2",
+            overview: "This lesson focuses on academic vocabulary used in school texts, essays, and research-based writing. Learners practise understanding unfamiliar words through context clues and word relationships.",
+            points: [
+                "Academic vocabulary helps learners understand formal texts.",
+                "Context clues can reveal the meaning of unfamiliar words.",
+                "Synonyms and antonyms strengthen vocabulary knowledge.",
+                "Words such as analyze, evaluate, support, and contrast are common in academic tasks.",
+                "Accurate word choice improves clarity in writing."
+            ],
+            example: "In the sentence “The evidence supports the claim,” the word “claim” means an argument or statement that needs support.",
+            practice: "Read this sentence: “The researcher used data to support the conclusion.” Explain the meaning of the word “support” using context clues.",
+            quizTopic: "vocabulary"
+        },
+
+        reading: {
+            title: "English Lesson: Reading Comprehension and Main Ideas",
+            subtitle: "Subject: English | Chapter 3",
+            overview: "This lesson teaches learners how to identify the main idea, supporting details, author’s purpose, and important information in a text. It builds stronger comprehension for academic reading.",
+            points: [
+                "The main idea is the central point of a passage.",
+                "Supporting details explain, prove, or develop the main idea.",
+                "Author’s purpose may be to inform, persuade, or entertain.",
+                "Summaries should include only the key ideas.",
+                "Annotation helps readers focus on important information."
+            ],
+            example: "If a paragraph repeatedly discusses the benefits of reading for vocabulary growth, the main idea is likely that reading improves vocabulary.",
+            practice: "Read a short paragraph from your lesson notes and underline the sentence that best expresses the main idea.",
+            quizTopic: "reading"
+        },
+
+        sentenceStructure: {
+            title: "English Lesson: Sentence Structure and Syntax",
+            subtitle: "Subject: English | Chapter 4",
+            overview: "This lesson focuses on sentence construction, including simple, compound, complex, and compound-complex sentences. Learners also study clauses, fragments, run-ons, and parallel structure.",
+            videoUrl: "https://www.youtube.com/embed/smgyeUomfyA",
+            points: [
+                "A simple sentence contains one independent clause.",
+                "A compound sentence joins two independent clauses.",
+                "A complex sentence contains one independent clause and at least one dependent clause.",
+                "A sentence fragment is an incomplete sentence.",
+                "Parallel structure improves clarity and rhythm in writing."
+            ],
+            example: "The sentence “She studied hard, and she passed the exam” is compound because it contains two independent clauses joined by “and.”",
+            practice: "Write one complex sentence using the word “although.” Then identify the independent and dependent clauses.",
+            quizTopic: "sentenceStructure"
+        },
+
+        tenses: {
+            title: "English Lesson: Tenses, Voice, and Verb Forms",
+            subtitle: "Subject: English | Chapter 5",
+            overview: "This lesson helps learners understand how verb forms show time, sequence, and meaning in academic and everyday writing. Learners study present, past, future, perfect tenses, active voice, passive voice, and correct verb agreement.",
+            videoUrl: "https://www.youtube.com/embed/sCiG6rlk2Bc",
+            points: [
+                "Tenses show when an action happens: present, past, or future.",
+                "Perfect tenses connect actions to another point in time.",
+                "Present perfect is used for actions connected to the present.",
+                "Past perfect shows an action completed before another past action.",
+                "Active voice makes the subject perform the action.",
+                "Passive voice emphasizes the action or the receiver of the action.",
+                "Correct verb agreement helps sentences sound accurate and formal."
+            ],
+            example: "Active voice: “The students completed the project.” Passive voice: “The project was completed by the students.” In the passive sentence, the focus is on the project rather than the students.",
+            practice: "Change this sentence from active voice to passive voice: “The researcher collected the data.” Then identify the tense used in this sentence: “She has completed her assignment.”",
+            quizTopic: "tenses"
+        },
+
+        punctuation: {
+            title: "English Lesson: Punctuation and Cohesion",
+            subtitle: "Subject: English | Chapter 6",
+            overview: "This lesson develops learners’ ability to use punctuation marks and transitions correctly. It also explains how cohesion helps ideas connect clearly across sentences and paragraphs.",
+            points: [
+                "Commas separate introductory phrases and items in a list.",
+                "Semicolons can connect closely related independent clauses.",
+                "Colons introduce lists or explanations.",
+                "Transitions show relationships between ideas.",
+                "Cohesion makes writing smooth and logical."
+            ],
+            example: "The sentence “The test was difficult; however, the students performed well” uses a semicolon before a transition between two related ideas.",
+            practice: "Add correct punctuation to this sentence: “After the lecture the students asked questions.”",
+            quizTopic: "punctuation"
+        },
+
+        paragraphWriting: {
+            title: "English Lesson: Paragraph and Essay Development",
+            subtitle: "Subject: English | Chapter 7",
+            overview: "This lesson teaches learners how to develop clear paragraphs and essays using topic sentences, supporting details, explanations, transitions, and conclusions.",
+            videoUrl: "https://www.youtube.com/embed/0IFDuhdB2Hk",
+            points: [
+                "A topic sentence states the main idea of a paragraph.",
+                "Supporting details explain or prove the topic sentence.",
+                "Evidence strengthens an argument.",
+                "Coherence means ideas flow logically.",
+                "A strong essay includes an introduction, body paragraphs, and conclusion."
+            ],
+            example: "A strong topic sentence could be: “Online learning can improve student independence when used effectively.”",
+            practice: "Write a topic sentence about the benefits of reading, then add two supporting details.",
+            quizTopic: "paragraphWriting"
+        },
+
+        comprehension: {
+            title: "English Lesson: Inference, Tone, and Critical Reading",
+            subtitle: "Subject: English | Chapter 8",
+            overview: "This lesson develops higher-level reading skills. Learners practise making inferences, identifying tone, recognizing bias, separating fact from opinion, and evaluating evidence.",
+            points: [
+                "Inference means understanding ideas that are suggested but not directly stated.",
+                "Tone refers to the author’s attitude toward the topic.",
+                "Bias is a one-sided or unfair view.",
+                "Facts can be proven true or false.",
+                "Critical readers question and evaluate what they read."
+            ],
+            example: "If a writer uses words like “serious concern” and “unfortunately,” the tone is likely concerned or critical.",
+            practice: "Read a short opinion paragraph and identify one fact, one opinion, and the author’s tone.",
+            quizTopic: "comprehension"
+        }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const topic = urlParams.get("topic") || "partsOfSpeech";
+    const selectedLesson = englishLessons[topic] || englishLessons.partsOfSpeech;
+
+    document.getElementById("lessonTitle").textContent = selectedLesson.title;
+    document.getElementById("lessonSubtitle").textContent = selectedLesson.subtitle;
+    document.getElementById("lessonOverview").textContent = selectedLesson.overview;
+    document.getElementById("lessonExample").textContent = selectedLesson.example;
+    document.getElementById("lessonPractice").textContent = selectedLesson.practice;
+    document.getElementById("quizLink").href = "/Learner/Quiz?topic=" + selectedLesson.quizTopic;
+
+    const pointsList = document.getElementById("lessonPoints");
+    pointsList.innerHTML = "";
+
+    selectedLesson.points.forEach(point => {
+        const li = document.createElement("li");
+        li.textContent = point;
+        pointsList.appendChild(li);
+    });
+
+    const videoSection = document.getElementById("videoSection");
+    const lessonVideo = document.getElementById("lessonVideo");
+
+    if (selectedLesson.videoUrl) {
+        videoSection.style.display = "block";
+        lessonVideo.src = selectedLesson.videoUrl;
+    }
+    else {
+        videoSection.style.display = "none";
+        lessonVideo.src = "";
+    }
+</script>

@@ -1,0 +1,62 @@
+@model ProgressViewModel
+@{
+    ViewData["Title"] = "Progress";
+    ViewData["ActivePage"] = "Progress";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<section class="dashboard-wrapper">
+    @await Html.PartialAsync("_LearnerSidebar")
+
+    <main class="dashboard-main">
+        <section class="dashboard-header">
+            <div>
+                <h1>Learning Progress</h1>
+                <p>Track completed lessons, quiz attempts, and subject progress.</p>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Subject Progress</h2>
+            <div class="learning-grid">
+                @foreach (var item in Model.SubjectProgress)
+                {
+                    <div class="learning-card">
+                        <h3>@item.SubjectName</h3>
+                        <p>Completed @item.CompletedQuizzes out of @item.TotalQuizzes quizzes.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width:@item.CompletionPercentage%;"></div>
+                        </div>
+                        <span>@item.CompletionPercentage% completed</span>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Progress Details</h2>
+            <div class="table-card">
+                <table>
+                    <thead>
+                        <tr><th>Subject</th><th>Lesson</th><th>Status</th><th>Quiz Score</th></tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.ProgressDetails.Count == 0)
+                        {
+                            <tr><td colspan="4">No completed quizzes yet.</td></tr>
+                        }
+                        @foreach (var item in Model.ProgressDetails)
+                        {
+                            <tr>
+                                <td>@item.SubjectName</td>
+                                <td>@item.LessonTitle</td>
+                                <td><span class="status-pass">@item.Status</span></td>
+                                <td>@item.QuizScore</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</section>
